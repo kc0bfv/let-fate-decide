@@ -115,7 +115,7 @@ def draw(n=4):
                 "card_id": card_id,
                 "reversed": reversed_flag,
                 "position": i + 1,
-                "file": f"cards/{suit}/{card_id}.md",
+                "file": f"cards/{suit}.md",
             }
         )
     return hand
