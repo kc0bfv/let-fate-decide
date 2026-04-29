@@ -16,11 +16,18 @@ Based on the [let-fate-decide plugin](https://github.com/theexpensiveexperience/
    python3 {baseDir}/scripts/draw_cards.py
    ```
 
-2. The script outputs JSON with 4 drawn cards, each with a `file` path relative to `{baseDir}/`
+2. The script outputs JSON with 4 drawn cards, each with a `suit` and `card_id`
 
-3. Read each card's meaning file to understand the draw
+3. Look up each card's meaning in the appropriate file under `{baseDir}/cards/`:
+   - `cards/major.md` — 22 Major Arcana
+   - `cards/wands.md` — 14 Wands
+   - `cards/cups.md` — 14 Cups
+   - `cards/swords.md` — 14 Swords
+   - `cards/pentacles.md` — 14 Pentacles
 
-4. Interpret the spread using the guide at [{baseDir}/references/INTERPRETATION_GUIDE.md]({baseDir}/references/INTERPRETATION_GUIDE.md)
+   Each card is under a heading matching its name (e.g. "# The Fool", "# Ace of Cups").
+
+4. Interpret the spread using [{baseDir}/references/INTERPRETATION_GUIDE.md]({baseDir}/references/INTERPRETATION_GUIDE.md)
 
 5. Apply the interpretation to the task at hand
 
@@ -60,19 +67,9 @@ The 4 card positions represent:
 - **Position 3 — The Guidance**: What approach should be taken?
 - **Position 4 — The Outcome**: Where does this path lead?
 
-### Card Files
-
-Each card's meaning is in its own markdown file under `{baseDir}/cards/`:
-
-- `cards/major/` — 22 Major Arcana (archetypal forces)
-- `cards/wands/` — 14 Wands (creativity, action, will)
-- `cards/cups/` — 14 Cups (emotion, intuition, relationships)
-- `cards/swords/` — 14 Swords (intellect, conflict, truth)
-- `cards/pentacles/` — 14 Pentacles (material, practical, craft)
-
 ### Interpretation
 
-After drawing, read each card's file and synthesize meaning. See [{baseDir}/references/INTERPRETATION_GUIDE.md]({baseDir}/references/INTERPRETATION_GUIDE.md) for the full interpretation workflow.
+After drawing, look up each card in its suit file and synthesize meaning. See [{baseDir}/references/INTERPRETATION_GUIDE.md]({baseDir}/references/INTERPRETATION_GUIDE.md) for the full interpretation workflow.
 
 Key rules:
 - Reversed cards invert or complicate the upright meaning
@@ -83,7 +80,7 @@ Key rules:
 ## Error Handling
 
 - **Script fails**: Report the error to the user and skip the reading. Do not invent cards.
-- **Card file not found**: Interpret the card from its name and suit alone; continue the reading.
+- **Card not found in file**: Interpret the card from its name and suit alone; continue the reading.
 - **Never fake entropy**: If the script cannot run, do not simulate a draw. Tell the user the draw failed.
 
 ## Rationalizations to Reject
